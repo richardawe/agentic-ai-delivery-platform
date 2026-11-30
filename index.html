@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governed Agentic AI Delivery Platform: a clickable prototype by Richard Awe</title>
+<meta name="description" content="An employer-neutral concept prototype of a governed agentic AI delivery platform: agent workflow, RAG with citations, evaluations, guardrails, human review, audit, portfolio and delivery plan. All data is mocked example data.">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="banner" role="note">An employer-neutral concept prototype by Richard Awe. All data is mocked example data.</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Back to top">GAADP<span class="brand-sub">prototype</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="#workflow">1 Workflow</a>
+      <a href="#rag">2 RAG</a>
+      <a href="#evals">3 Evals</a>
+      <a href="#review">4 Review</a>
+      <a href="#portfolio">5 Portfolio</a>
+      <a href="#plan">6 Plan</a>
+      <a href="#roles">7 Roles</a>
+      <a href="#about">8 About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Clickable prototype</p>
+      <h1>Governed Agentic AI Delivery Platform</h1>
+      <p class="lede">Agents, retrieval, evaluations, guardrails, human approval and audit, plus the portfolio and delivery plan around them. Click anything.</p>
+      <ul class="pill-row" aria-label="What the prototype covers">
+        <li>Orchestration</li><li>Tool use</li><li>Model gateway</li><li>RAG</li><li>Evals</li><li>Guardrails</li><li>Human review</li><li>Audit</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1. Agent workflow -->
+  <section id="workflow" class="section" aria-labelledby="workflow-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="workflow-h">Agent workflow</h2>
+          <p>A request flows through a planner agent, tool calls and a model gateway. Press Run, then click any step.</p>
+        </div>
+        <span class="tag-example">Example data</span>
+      </div>
+
+      <div class="card request-card">
+        <span class="label">User request</span>
+        <p class="request-text">“Can this customer add a second driver to their policy mid-term, and what would it cost?”</p>
+        <div class="run-row">
+          <button id="run-btn" class="btn primary">▶ Run</button>
+          <button id="step-btn" class="btn">Step</button>
+          <button id="reset-flow" class="btn ghost">Reset</button>
+          <span id="run-status" class="muted" aria-live="polite">Ready</span>
+        </div>
+      </div>
+
+      <ol class="flow" id="flow" aria-label="Workflow steps"></ol>
+
+      <div class="flow-bottom">
+        <div class="card detail" id="step-detail" aria-live="polite" tabindex="-1">
+          <p class="muted">Select a step to see its inputs, outputs, model, latency and cost.</p>
+        </div>
+        <div class="card totals">
+          <span class="label">Run totals <span class="tag-example small">Example data</span></span>
+          <dl class="stat-grid">
+            <div><dt>Latency</dt><dd id="tot-lat">–</dd></div>
+            <div><dt>Cost</dt><dd id="tot-cost">–</dd></div>
+            <div><dt>Tool calls</dt><dd id="tot-tools">–</dd></div>
+            <div><dt>Guardrails</dt><dd id="tot-guard">–</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RAG -->
+  <section id="rag" class="section alt" aria-labelledby="rag-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="rag-h">RAG answers with citations</h2>
+          <p>Every claim points to a source. Click a citation to see the snippet and document metadata.</p>
+        </div>
+        <span class="tag-example">Example data</span>
+      </div>
+      <div class="rag-grid">
+        <div class="card">
+          <span class="label">Question</span>
+          <div class="tabs" role="tablist" aria-label="Example questions" id="rag-tabs"></div>
+          <p class="question" id="rag-question"></p>
+          <span class="label">Answer</span>
+          <p class="answer" id="rag-answer"></p>
+          <p class="muted small" id="rag-meta"></p>
+        </div>
+        <div class="card">
+          <span class="label">Retrieved sources</span>
+          <ol class="source-list" id="rag-sources"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Evals and guardrails -->
+  <section id="evals" class="section" aria-labelledby="evals-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="evals-h">Evaluation scorecard and guardrails</h2>
+          <p>Release gates run on every build. Guardrails act on every live output.</p>
+        </div>
+        <span class="tag-example">Example data</span>
+      </div>
+      <div class="eval-grid">
+        <div class="card">
+          <span class="label">Scorecard: release candidate v0.7 <span class="tag-example small">Example data</span></span>
+          <div class="score-summary" id="score-summary"></div>
+          <ul class="metrics" id="metrics"></ul>
+        </div>
+        <div class="card">
+          <span class="label">Guardrails in action <span class="tag-example small">Example data</span></span>
+          <ul class="guards" id="guards"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Human in the loop -->
+  <section id="review" class="section alt" aria-labelledby="review-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">4</span>
+        <div>
+          <h2 id="review-h">Human in the loop</h2>
+          <p>High-impact actions wait for a person. Every decision lands in the audit log.</p>
+        </div>
+        <span class="tag-example">Example data</span>
+      </div>
+      <div class="review-grid">
+        <div class="card review-card" id="review-card">
+          <div class="review-top">
+            <span class="label">Pending approval · REQ-1042</span>
+            <span class="status warn" id="review-state">Awaiting review</span>
+          </div>
+          <h3>Send mid-term adjustment quote to customer</h3>
+          <dl class="kv">
+            <div><dt>Proposed by</dt><dd>Planner agent</dd></div>
+            <div><dt>Risk tier</dt><dd>Medium</dd></div>
+            <div><dt>Quote</dt><dd>£48.20 (example data)</dd></div>
+            <div><dt>Guardrails</dt><dd><span class="status pass">2 pass</span> <span class="status warn">1 flag</span></dd></div>
+          </dl>
+          <details class="disclose">
+            <summary>Guardrail results</summary>
+            <ul class="plain">
+              <li><span class="status pass">Pass</span> PII redaction: no personal data in outbound text</li>
+              <li><span class="status pass">Pass</span> Groundedness: 3 of 3 claims cited</li>
+              <li><span class="status warn">Flag</span> Price explanation uses “usually”; reviewer to confirm wording</li>
+            </ul>
+          </details>
+          <label class="check">
+            <input type="checkbox" id="reviewed-check">
+            <span>I have reviewed the guardrail results</span>
+          </label>
+          <div class="btn-row">
+            <button class="btn primary" id="approve-btn" disabled aria-describedby="approve-hint">Approve</button>
+            <button class="btn danger" id="reject-btn">Reject</button>
+            <button class="btn ghost" id="review-reset">New item</button>
+          </div>
+          <p class="muted small" id="approve-hint">Approve unlocks once you confirm the guardrail review.</p>
+        </div>
+        <div class="card">
+          <div class="review-top">
+            <span class="label">Audit log <span class="tag-example small">Example data</span></span>
+            <button class="btn small" id="export-btn">Export view</button>
+          </div>
+          <ol class="timeline" id="audit" aria-live="polite"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Portfolio -->
+  <section id="portfolio" class="section" aria-labelledby="portfolio-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">5</span>
+        <div>
+          <h2 id="portfolio-h">AI portfolio view</h2>
+          <p>Each use case earns its next decision: start, scale or stop. Click a card for detail.</p>
+        </div>
+        <span class="tag-example">Example data</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter by decision" id="filters">
+        <button class="chip" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" aria-pressed="false" data-f="Start">Start</button>
+        <button class="chip" aria-pressed="false" data-f="Scale">Scale</button>
+        <button class="chip" aria-pressed="false" data-f="Stop">Stop</button>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <!-- 6. Plan -->
+  <section id="plan" class="section alt" aria-labelledby="plan-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">6</span>
+        <div>
+          <h2 id="plan-h">30/60/90-day delivery plan</h2>
+          <p>From discovery to governed production. Open a phase for outcomes and measures.</p>
+        </div>
+        <span class="tag-example">Example data</span>
+      </div>
+      <div class="phases" id="phases"></div>
+    </div>
+  </section>
+
+  <!-- 7. Roles -->
+  <section id="roles" class="section" aria-labelledby="roles-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">7</span>
+        <div>
+          <h2 id="roles-h">Which role does this answer?</h2>
+          <p>Advertised roles mapped to the parts of the demo that speak to them. Role summaries are paraphrased from public adverts.</p>
+        </div>
+      </div>
+      <div class="roles" id="role-cards"></div>
+    </div>
+  </section>
+
+  <!-- 8. About -->
+  <section id="about" class="section alt" aria-labelledby="about-h">
+    <div class="wrap about">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">8</span>
+        <div>
+          <h2 id="about-h">About Richard and how this was built</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <span class="label">Richard Awe</span>
+          <ul class="plain ticks">
+            <li>Product Owner since March 2025.</li>
+            <li>Founder of 3D7 Technologies.</li>
+            <li>Earlier: Lead and Senior Business Analyst in regulated environments.</li>
+            <li>Active SC clearance.</li>
+          </ul>
+          <details class="disclose">
+            <summary>3D7 Technologies products</summary>
+            <p>Live products built with AI coding agents under Richard’s review, with deterministic rules, consent and audit trails where decisions matter:</p>
+            <ul class="pill-row"><li>Going Concern Lab</li><li>ShelfWork</li><li>Phone Proud</li><li>ngr.ltd</li></ul>
+          </details>
+          <details class="disclose">
+            <summary>Regulated environments</summary>
+            <ul class="pill-row"><li>RAC</li><li>Lloyds</li><li>HSBC</li><li>HMRC</li><li>European Central Bank</li></ul>
+          </details>
+        </div>
+        <div class="card">
+          <span class="label">How this was built</span>
+          <ul class="plain ticks">
+            <li>Plain HTML, CSS and JS. No build step, no tracking.</li>
+            <li>Built with an AI coding agent, reviewed by Richard.</li>
+            <li>All data is mocked example data.</li>
+          </ul>
+          <a class="btn" href="https://github.com/richardawe/agentic-ai-delivery-platform/commits/main">See the commit history ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>An employer-neutral concept prototype by Richard Awe. All data is mocked example data.</p>
+    <p>Richard Awe builds his own products at 3D7 Technologies.</p>
+    <p>This prototype: <a href="https://github.com/richardawe/agentic-ai-delivery-platform">github.com/richardawe/agentic-ai-delivery-platform</a></p>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h3 id="modal-title">Detail</h3>
+      <button class="btn ghost small" id="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</dialog>
+</body>
+</html>
