@@ -462,16 +462,16 @@
   /* ---------- 7. Roles ---------- */
   var parts = { 1: ["workflow", "1 Agent workflow"], 2: ["rag", "2 RAG citations"], 3: ["evals", "3 Evals and guardrails"], 4: ["review", "4 Human review and audit"], 5: ["portfolio", "5 Portfolio"], 6: ["plan", "6 30/60/90 plan"] };
   var roles = [
-    { firm: "Gravitas Recruitment", role: "Applied AI Consultant Lead", asks: "Lead LLM, RAG and agent builds from discovery to production; SC clearance.", look: [1, 2, 3] },
-    { firm: "Delta Capita", role: "AI Solution Architect", asks: "End-to-end GenAI and RAG architecture for financial services.", look: [1, 2, 3, 4] },
-    { firm: "HSBC", role: "AI Agentic Workstreams Lead", asks: "Run a use-case portfolio (stop, pivot, scale), govern with model risk, multi-agent design, human oversight.", look: [5, 3, 4, 1] },
-    { firm: "BT", role: "AI Architect Principal", asks: "Agent platform: orchestration, tool use, memory, model gateway, MCP, evals, guardrails, approval and audit.", look: [1, 3, 4] },
-    { firm: "Keyrus", role: "AI Foundation Architect", asks: "GenAI and agentic architecture in regulated, security-sensitive settings.", look: [1, 3, 4] },
-    { firm: "Mott MacDonald", role: "AI Implementation Delivery Lead", asks: "Deliver automations, agents and AI tools into use.", look: [6, 5, 1] },
-    { firm: "Harvey Nash", role: "Senior Technical AI Delivery Lead", asks: "Take a portfolio of AI initiatives from plan to production.", look: [5, 6] }
+    { firm: "Recruiter-led consultancy role", role: "Applied AI Consultant Lead", asks: "Lead LLM, RAG and agent builds from discovery to production; SC clearance.", look: [1, 2, 3] },
+    { firm: "Financial services consultancy", role: "AI Solution Architect", asks: "End-to-end GenAI and RAG architecture for financial services.", look: [1, 2, 3, 4] },
+    { firm: "Global bank", role: "AI Agentic Workstreams Lead", asks: "Run a use-case portfolio (stop, pivot, scale), govern with model risk, multi-agent design, human oversight.", look: [5, 3, 4, 1] },
+    { firm: "Telecoms", role: "AI Architect Principal", asks: "Agent platform: orchestration, tool use, memory, model gateway, MCP, evals, guardrails, approval and audit.", look: [1, 3, 4] },
+    { firm: "Data and AI consultancy", role: "AI Foundation Architect", asks: "GenAI and agentic architecture in regulated, security-sensitive settings.", look: [1, 3, 4] },
+    { firm: "Engineering consultancy", role: "AI Implementation Delivery Lead", asks: "Deliver automations, agents and AI tools into use.", look: [6, 5, 1] },
+    { firm: "IT services and recruitment", role: "Senior Technical AI Delivery Lead", asks: "Take a portfolio of AI initiatives from plan to production.", look: [5, 6] }
   ];
   $("#role-cards").innerHTML = roles.map(function (r) {
-    return '<article class="card role"><h3>' + esc(r.role) + '</h3><span class="firm">' + esc(r.firm) + " (advertised role)</span>" +
+    return '<article class="card role"><h3>' + esc(r.role) + '</h3><span class="firm">' + esc(r.firm) + " (typical role type)</span>" +
       '<span class="label">What this role asks for</span><p>' + esc(r.asks) + "</p>" +
       '<span class="label">Where to look in the demo</span><div class="jump">' +
       r.look.map(function (n) { return '<a href="#' + parts[n][0] + '">' + parts[n][1] + "</a>"; }).join("") + "</div></article>";
